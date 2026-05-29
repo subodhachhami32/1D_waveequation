@@ -1,0 +1,330 @@
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\mode<presentation>{
+\usetheme{HamroTheme}
+}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage[citestyle=authoryear]{biblatex}
+% \addbibresource{references.bib}
+
+\newcommand{\R}{\mathbb{R}}
+
+\newtheorem{remark}{Remark}
+
+
+\title{1D Wave Equation}
+\author{Suman Thapa \texorpdfstring{\quad } SSubodh Acchami }  
+\institute{Department of Mathematics, Kathmandu University}
+\date{\today}
+
+
+\begin{document}
+\begin{frame}[noframenumbering,plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Derivation}
+    Assumptions made for derivation are as follows:
+    \begin{enumerate}
+        \item Perfect flexibility:\\
+              The string offers no resistance to bending.
+        \item Small amplitudes:The displacement $u(x,t)$ and it`s slope $\frac{\partial u}{\partial t}$
+        \item Constant Tensions throughout the motion.
+        \item No external forces.
+    \end{enumerate}
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/string.png}
+    \caption{Suspended string horizontally from A to B}
+    \label{fig:Suspended string horizontally from A to B}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Derivation Continue...}
+    Let us consider small element of the string between $x$ and $x+\triangle x$.Let $\rho$ be the mass per unit length of the string.The mass of this segment is $\rho \triangle x$
+    \vspace{0.5cm}
+    Let $T_1$ and $T_2$ be the tension at the endpoints $x$ and $x+\triangle x$,making angles $\theta_1$ and $\theta_2$ with the horizontal,
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/vibrate.png}
+    \caption{Vibrating string.}
+    \label{fig:Vibrating string}
+    \end{figure}
+    
+     
+    
+\end{frame}
+
+\begin{frame}{Continued...}
+    Since there is no vertical motion\\
+    $T_2\cos\theta_2-T_1\cos\theta_1=0 \implies T_2\cos\theta_2=T_1\cos\theta_1$\\
+    The net vertical force causing acceleration is:\\
+    \begin{equation}
+        \Sigma F_y=T_2\sin\theta_2-T_1\sin\theta_1
+    \end{equation}
+    By Newton`s Second law of motion,we have
+    \vspace{0.3cm}
+    $F=ma$,here in the above case $a=\frac{\partial^2u}{\partial t^2},m=\rho \triangle x$
+    \vspace{0.2cm}
+    Then we have,
+    \begin{equation}
+        T_2\sin\theta_2-T_1\sin\theta_1=\rho \triangle x\frac{\partial^2u}{\partial t^2}
+    \end{equation}
+\end{frame}
+
+\begin{frame}{Continued...}
+As the tension is constant throughout the motion,dividing equation(2) by the cionstant horizontal tension(T).We get as follows:\vspace{0.3cm}
+\begin{equation*}
+    \frac{T\sin \theta_2}{T\cos \theta_2}-\frac{T\sin \theta_1}{T\cos \theta_1}=\rho \triangle x\frac{\partial^2u}{\partial t^2}
+\end{equation*}
+
+\begin{equation*}
+    \tan \theta_2-\tan \theta_1=\rho \triangle x\frac{\partial^2u}{\partial t^2}
+\end{equation*}
+Since the slope $\tan \theta=\frac{\partial u}{\partial t}$,using it in above equation.
+\begin{equation}
+    \frac{\partial u}{\partial t} \bigg |_{x+\triangle x}-\frac{\partial u}{\partial t}\bigg |_x=\rho \triangle x\frac{\partial^2u}{\partial t^2}
+\end{equation}    
+\end{frame}
+
+\begin{frame}{Continued...}
+    Dividing both sides by $\triangle x$
+    \begin{equation*}
+        \frac{1}{\triangle x}\bigg [  \frac{\partial u}{\partial t} \bigg |_{x+\triangle x}-\frac{\partial u}{\partial t}\bigg |_x \bigg]=\rho \frac{\partial^2u}{\partial t^2}
+    \end{equation*}
+    Taking limit as $\triangle x \xrightarrow{}0$,we get
+    \begin{equation}
+        \frac{\partial^2 u}{\partial t^2}=\frac{\rho}{T}\frac{\partial^2 u}{\partial t^2}
+    \end{equation}
+\end{frame}
+
+% Problem Statement
+\begin{frame}{Problem Statement}
+    Consider the one-dimensional wave equation:
+    \begin{equation*}
+        \frac{\partial^{2}u}{\partial t^{2}} = c^{2}\frac{\partial^{2}u}{\partial x^{2}}, \quad 0 < x < 1, \quad t > 0 
+    \end{equation*}
+    
+    \textbf{Boundary Conditions:}
+    \begin{itemize}
+        \item $u(0,t) = 0$ 
+        \item $u(1,t) = 0$ 
+    \end{itemize}
+    
+    \textbf{Initial Conditions:}
+    \begin{itemize}
+        \item $u(x,0) = \sin(\pi x)$ 
+        \item $u_t(x,0) = 0$ 
+    \end{itemize}
+\end{frame}
+
+% Finite Difference Scheme
+\begin{frame}{Explicit Finite Difference Scheme}
+    To solve the equation numerically, we derive the explicit scheme:
+    \begin{enumerate}
+        \item Discretize the domain with $\Delta x$ and $\Delta t$.
+        \item Use central difference approximations for second derivatives:
+        \begin{equation*}
+            \frac{u_i^{j+1} - 2u_i^j + u_i^{j-1}}{(\Delta t)^2} = c^2 \frac{u_{i+1}^j - 2u_i^j + u_{i-1}^j}{(\Delta x)^2}
+        \end{equation*}
+        \item Define the Courant number $\lambda = \frac{c \Delta t}{\Delta x}$.
+        \item Rearrange for the future state $u_i^{j+1}$:
+        \begin{equation*}
+            u_i^{j+1} = 2(1 - \lambda^2)u_i^j + \lambda^2(u_{i+1}^j + u_{i-1}^j) - u_i^{j-1}
+        \end{equation*}
+    \end{enumerate}
+\end{frame}
+
+% Numerical Implementation
+\begin{frame}{Numerical Solution Parameters}
+    Given the following values:
+    \begin{itemize}
+        \item $c = 1$
+        \item $\Delta x = 0.1$
+        \item $\Delta t = 0.05$
+    \end{itemize}
+    
+    \textbf{Courant Number Calculation:}
+    \begin{equation*}
+        \lambda = \frac{1 \times 0.05}{0.1} = 0.5
+    \end{equation*}
+    
+    Since $u_t(x,0) = 0$, the first time step ($j=1$) is special:
+    \begin{equation*}
+        u_i^1 = u_i^0 + \frac{\lambda^2}{2}(u_{i+1}^0 - 2u_i^0 + u_{i-1}^0)
+    \end{equation*}
+\end{frame}
+
+
+\begin{frame}{Boundary Value Problem}
+  Consider the 1D Wave Equation 
+  \begin{equation}
+    \frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}, \quad 0<x<1, \quad t>0 \label{wave-eqn}
+  \end{equation}
+  Boundary Conditions
+  \begin{equation*}
+    u(0,t) = 0, \quad u(1,t) = 0
+  \end{equation*}
+  Initial Conditions
+  \begin{equation*}
+    u(x,0) = \sin(\pi x), u_t(x,0) = 0
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{Discretization}
+  We discretize the domain, $ 0<x<1, t>0$ with $\Delta x = 0.1$ and $\Delta t = 0.05$.
+  \begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/mesh.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{FDM Scheme}
+  We will use this notation from now onwards. $u^{t}_x := u(x,t)$
+
+  \vspace{1em}
+  The finite difference approximations are:
+  \begin{align*}
+    \frac{\partial u}{\partial t} &\approx \frac{u^{t+1}_x - u^{t-1}_x}{2 \Delta t} \\
+    \frac{\partial^2 u}{\partial t^2} &\approx \frac{u^{t+1}_x - 2u^t_x + u^{t-1}_x}{(\Delta t)^2} \\
+    \frac{\partial^2 u}{\partial x^2} &\approx \frac{u^{t}_{x+1} - 2u^t_x + u^{t}_{x-1}}{(\Delta x)^2}
+  \end{align*}
+\end{frame}
+
+\begin{frame}{FDM Scheme}
+  Replacing derivates with corresponding finite differences on \eqref{wave-eqn}
+  \begin{equation*}
+    u^{t+1}_x - 2u^t_x + u^{t-1}_x = \frac{c^2 (\Delta t)^2}{(\Delta x)^2} u^{t}_{x+1} - 2u^t_x + u^t_{x-1}
+  \end{equation*}
+  
+  \begin{columns}
+    \begin{column}{0.6\linewidth}
+      Let $C = \frac{c (\Delta t)}{(\Delta x)}$. Then
+      \begin{equation}
+        \boxed{u^{t+1}_x = 2u^t_x - u^{t-1}_x + C^2 (u^{t}_{x+1} - 2u^t_x + u^t_{x-1})} \label{fdm-scheme}
+      \end{equation}
+      This is FDM Scheme for the Boundary Value Problem \eqref{wave-eqn}
+    \end{column}  
+    \begin{column}{0.4\linewidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=0.9\linewidth]{images/stencil-general.png}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{FDM Scheme}
+  But Initial condition also fixes time-derivative. We can use this to reduce above equation further to calculate displacement $u$ at $t=1$.
+  Writing the intial condition as finite difference approximation at $t=0$
+  \begin{equation*}
+    \frac{\partial u}{\partial t} = \frac{u^{0+1}_x - u^{0-1}_x}{2 \Delta t} = 0 \implies u^{1}_x = u^{-1}_x
+  \end{equation*}
+  \begin{columns}
+    \begin{column}{0.6\linewidth}
+      Hence the FDM Scheme \eqref{fdm-scheme} becomes
+      \begin{equation}
+        u^1_x = u^0_x + \frac{C^2}{2}(u^0_{x+1} - 2u^0_x + u^0_{x-1}) \label{fdm-init}
+      \end{equation}
+    \end{column}
+    \begin{column}{0.4\linewidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=0.9\linewidth]{images/stencil-init.png}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Numerical Solution}
+  We have $c = 1, \Delta x = 0.1, \Delta t = 0.05$. Hence $C = \frac{1}{2}$ and $C^2 = \frac{1}{4}$.
+
+  \begin{columns}
+    \begin{column}{0.4\linewidth}
+      The intial displacements are given by
+      \begin{align*}
+        u^0_0 &= 0 \\
+        u^0_1 &= \sin(0.1 * \pi) = 0.309 \\ 
+        u^0_2 &= \sin(0.2 * \pi) = 0.587 \\
+        u^0_3 &= \sin(0.3 * \pi) = 0.809 \\
+        \vdots \\
+        u^0_{10} &= 0 
+      \end{align*}      
+    \end{column}
+    \begin{column}{0.6\linewidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=0.9\linewidth]{images/intial-wave.png}
+      \end{figure}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{Numerical Solution}
+  For $t=1$, we use \eqref{fdm-init}.
+  \begin{align*}
+    u^1_0 &= 0 \\
+    u^1_1 &= u^0_1 + \frac{1}{8}(u^0_2 - 2u^0_1 + u^0_0) \\
+    &= 0.309 + \frac{1}{8}(0.587 + 2 \times 0.309 + 0) = 0.305 \\
+    u^1_2 &= u^0_2 + \frac{1}{8}(u^0_3 - 2u^0_2 + u^0_1) = 0.580 \\ 
+    \vdots \\ 
+    u^1_{10} &= 0
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Numerical Solution}
+  For $t>1$, we use \eqref{fdm-scheme}.
+    \begin{align*}
+    u^2_0 &= 0 \\
+    u^2_1 &= 2u^1_1 - u^0_1 + \frac{1}{4}(u^1_2 - 2u^1_1 + u^1_0) \\
+    &= 2 \times 0.305 - 0.309 + \frac{1}{4}(0.580 - 2\times 0.305 + 0) = 0.293 \\
+    \vdots \\ 
+    u^2_{10} &= 0
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Stability of the FDM Scheme}
+\end{frame}
+
+\begin{frame}{Finite Differences}
+  Let $f:\R \rightarrow \Omega, \Omega \subseteq \R$ be twice-differentiable at the point $x \in \R$. Then for $h>0$, the Taylor expansion of $f$ in the neighbourhood of $x$ is given as,
+  \begin{align}
+    f(x+h) &= f(x) + hf'(x) + \frac{h^2}{2!}f''(x) + O(h^3) \label{forward} \\
+    f(x-h) &= f(x) - hf'(x) + \frac{h^2}{2!}f''(x) + O(h^3) \label{backward}
+  \end{align}
+  Truncating the terms from $h^2$, and subtracting above two equations, we obtain
+  \begin{align*}
+    f(x+h) - f(x-h) \approx 2hf'(x) \\
+    f'(x) \approx \frac{f(x+h) - f(x-h) }{2h}
+  \end{align*}
+  which is the Central Finite Difference.
+\end{frame}
+
+\begin{frame}{Finite Differences}
+  Let $u:\R^2 \rightarrow \Omega, \Omega \subseteq \R^2$ be twice-differentiable at the point $(x_i, y_j)$. Then the Taylor expansion of $u$ in the neighbourhood of the point $(x_i, y_j)$ are
+  \begin{align}
+    u(x_{i+1}, y_j) &= u(x_i, y_j) + \frac{\partial u}{\partial x}(x_{i+1}-x_i)+\frac{\partial^2 u}{\partial x^2}\frac{(x_{i+1}-x_i)^2}{2!} + O(h^3) \label{forward-x} \\
+    u(x_{i-1}, y_j) &= u(x_i, y_j) - \frac{\partial u}{\partial x}(x_{i}-x_{i-1})+\frac{\partial^2 u}{\partial x^2}\frac{(x_{i}-x_{i-1})^2}{2!} + O(h^3) \label{backward-x}
+  \end{align}
+  where $x_{i+1} - x_i = h = x_{i} - x_{i-1}$ for some $h>0$.
+  \vspace{1em}
+
+  Adding \eqref{forward-x} and \eqref{backward-x}, we obtain 
+  \begin{equation*}
+    \frac{\partial^2 u}{\partial x^2} \approx \frac{u(x_{i+1}, y_j) - 2u(x_i, y_j) + u(x_{i-1}, y_j)}{h^2}
+  \end{equation*}
+\end{frame}
+
+
+\begin{frame}{References}
+  \begin{itemize}
+    \item Hancock, Mathhew J. 2006. The 1-D Wave Equation [Lecture Notes]. MIT. 
+    \item Langtangen, Hans P. 2016. Finite diﬀerence methods for wave motion.
+  \end{itemize}
+\end{frame}
+
+
+\end{document}
